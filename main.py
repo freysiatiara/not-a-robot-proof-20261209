@@ -35,8 +35,11 @@ def main() -> None:
     validate(ENTRY)
     path = output_path()
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(ENTRY + "\n", encoding="utf-8")
+    expected = ENTRY + "\n"
+    path.write_text(expected, encoding="utf-8")
     os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+    if path.read_text(encoding="utf-8") != expected:
+        raise OSError(f"read-back check failed for {path}")
 
 
 if __name__ == "__main__":
